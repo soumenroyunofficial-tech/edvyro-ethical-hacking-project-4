@@ -1,0 +1,24 @@
+npm notice run vidyanta-notice-board@0.4.0 test
+npm notice run node --test --test-reporter=spec test/smoke.test.js
+✔ the home page lists the notices (50.974882ms)
+✔ a wrong password is refused (13.641603ms)
+✔ a logged-in student sees their own account (9.342665ms)
+✔ a student can comment on a notice (9.110652ms)
+✔ search finds notices by title (3.385139ms)
+✔ files in the uploads folder can be opened (3.779153ms)
+✔ a student can update their own phone number (5.817745ms)
+✔ faculty can post a notice (6.663539ms)
+✔ an admin can export the user list (4.293088ms)
+✔ links to pages on this site still redirect (3.262692ms)
+✔ F-05: a forged Base64 identity cookie is rejected (2.556647ms)
+✔ F-05: a genuine random session authenticates its owner (3.98237ms)
+✔ F-05: logout invalidates the server-side session (6.656145ms)
+✔ F-05: an expired session is rejected (3.931065ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 228.108926

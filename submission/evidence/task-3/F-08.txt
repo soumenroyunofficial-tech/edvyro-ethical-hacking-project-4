@@ -1,0 +1,13 @@
+PROJECT 3 — ACC-4 REDIRECT TARGETS
+
+Target: http://127.0.0.1:4871
+Request: GET /go?to=https://example.com
+Test: One request; redirect not followed.
+
+Observed:
+HTTP status: 302 Found
+Location: https://example.com
+
+Result: CONFIRMED — the application accepts a user-supplied external redirect destination.
+
+Safety: No external destination was contacted. Test remained on the authorized loopback target.

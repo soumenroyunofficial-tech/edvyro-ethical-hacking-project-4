@@ -1,0 +1,18 @@
+PROJECT 4 — NETWORK ISOLATION CHECK
+
+Date: 24 December 2026
+Target: EdVyro Vidyanta Notice Board
+Authorized address: 127.0.0.1
+Authorized port: 4871
+
+Result:
+127.0.0.1:4871 — OPEN (expected)
+10.250.70.128:4871 — CONNECTION REFUSED
+IPv6 interface address 1 — CONNECTION REFUSED
+IPv6 interface address 2 — CONNECTION REFUSED
+
+Overall result: PASS
+The application answered on loopback only.
+All detected non-loopback interface addresses refused connections.
+
+No external hosts were contacted.

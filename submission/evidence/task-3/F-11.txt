@@ -1,0 +1,16 @@
+PROJECT 3 — FINDING F-11
+
+Test card: INP-3 — File names and paths
+Route: GET /files
+Target: 127.0.0.1:4871
+Request parameter: name=../package.json
+Test file: practice-target/package.json (own copied lab project)
+
+Observed:
+HTTP status: 200 OK
+Content-Type: text/plain
+Returned content: Vidyanta Notice Board package metadata.
+
+Result: CONFIRMED — directory traversal through the filename parameter allows access to a project file outside the uploads directory.
+
+Safety: Only the package.json file in the authorized copied practice project was accessed. No system files or external hosts were accessed.

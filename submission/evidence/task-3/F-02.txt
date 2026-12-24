@@ -1,0 +1,16 @@
+PROJECT 3 — FINDING F-02
+Test card: AUTH-2 — Failed Login Limits
+Endpoint: POST /login
+Test environment: Separate temporary server on 127.0.0.1
+Account: Synthetic test account only
+
+Incorrect login attempts:
+1–10: HTTP 401 for every attempt.
+
+Subsequent correct login:
+Attempt 11: HTTP 200.
+
+Result: The tested account was not locked or throttled after ten consecutive incorrect attempts.
+Status: Confirmed observation; remediation deferred to Task 4.
+
+No credentials, cookies, or personal data recorded.

@@ -1,0 +1,29 @@
+npm notice run vidyanta-notice-board@0.4.0 retest
+npm notice run node --test --test-reporter=spec test/retest.example.test.js
+✔ RT-example-1: the login cookie cannot be read by page scripts (HttpOnly) (79.687189ms)
+✖ RT-example-2: /files refuses names that leave the uploads folder (18.436297ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 306.362338
+
+✖ failing tests:
+
+test at test/retest.example.test.js:40:1
+✖ RT-example-2: /files refuses names that leave the uploads folder (18.436297ms)
+  AssertionError [ERR_ASSERTION]: expected 400 or 404, got 200
+      at TestContext.<anonymous> (/home/soumen/Desktop/Project-4 Submission/practice-target/test/retest.example.test.js:43:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

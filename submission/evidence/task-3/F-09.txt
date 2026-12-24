@@ -1,0 +1,17 @@
+PROJECT 3 — FINDING F-09
+Test card: INP-1 — Reflected output
+Route: GET /search
+Target: 127.0.0.1:4871
+Input marker: <b>edvyro-test</b>
+
+Observed response:
+HTTP 200 (curl successful)
+<p>0 result(s) for <b><b>edvyro-test</b></b></p>
+
+Source location:
+practice-target/src/views.js
+exports.search — q is inserted into the HTML without escaping.
+
+Result: CONFIRMED — the supplied search marker is reflected as HTML markup.
+
+Safety: Harmless formatting marker only. No script execution. No stored data changed.

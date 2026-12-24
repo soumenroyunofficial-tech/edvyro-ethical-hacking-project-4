@@ -1,0 +1,22 @@
+PROJECT 3 — FINDING F-06
+Test card: ACC-1 — Cross-account object access
+Endpoint: GET /api/users/:id
+OWASP category: A01 — Broken Access Control
+Test environment: Separate temporary server on 127.0.0.1
+Accounts: Two synthetic student accounts only
+
+Test:
+1. Authenticated as synthetic Student A.
+2. Requested the user record belonging to synthetic Student B.
+3. Inspected only the HTTP status and returned record ID.
+
+Result:
+Login: HTTP 200.
+Cross-account record request: HTTP 200.
+Returned record matched synthetic Student B: YES.
+
+Conclusion:
+An authenticated student can retrieve another student account record by changing the requested ID. The route checks authentication but does not enforce record ownership.
+
+Status: Confirmed observation; remediation deferred to Task 4.
+No credentials, cookie values, email addresses, or phone numbers recorded.

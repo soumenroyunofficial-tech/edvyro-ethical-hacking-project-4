@@ -1,0 +1,24 @@
+PROJECT 3 — FINDING F-07
+Test card: ACC-3 — Extra fields in updates (mass assignment)
+Endpoint: PATCH /api/profile
+Verification endpoint: GET /api/me
+OWASP category: A01 — Broken Access Control
+Test environment: Separate temporary server on 127.0.0.1
+Account: Synthetic student account only
+
+Test:
+1. Authenticated as a synthetic student.
+2. Submitted a profile update containing the restricted role field with value admin.
+3. Requested the current account details using GET /api/me.
+
+Result:
+Profile update: HTTP 200.
+Follow-up GET /api/me: HTTP 200.
+Initial role: student.
+Role reported after update: admin.
+
+Conclusion:
+A student can modify a restricted role field through the profile update endpoint, resulting in application-level privilege escalation.
+
+Status: Confirmed observation; remediation deferred to Task 4.
+No credentials, cookies, or personal data recorded.

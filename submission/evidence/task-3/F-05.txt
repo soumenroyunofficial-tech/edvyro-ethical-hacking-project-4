@@ -1,0 +1,14 @@
+PROJECT 3 — FINDING F-05
+Test card: AUTH-5 — Predictable or forgeable session values
+Endpoint: GET /api/me
+Component: practice-target/src/app.js
+Test environment: Separate temporary loopback server
+Account: Synthetic student account only
+
+Source review: The application Base64-decodes the session cookie into an email address and looks up the corresponding user without verifying a cryptographic signature or opaque server-side session identifier.
+
+Test: Sent a constructed session value for the synthetic account without logging in.
+Result: HTTP 200 — the application authenticated the synthetic student.
+
+Status: Confirmed observation; remediation deferred to Task 4.
+No cookie values, credentials, or personal data recorded.

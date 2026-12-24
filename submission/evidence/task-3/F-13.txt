@@ -1,0 +1,20 @@
+PROJECT 3 — FINDING F-13
+
+Test card: INP-5 — Malformed input and error responses
+Route: POST /api/profile
+Target: 127.0.0.1:4871
+
+Test:
+Sent one malformed JSON request with Content-Type application/json.
+
+Observed:
+HTTP status: 500
+Response non-empty: YES
+Stack indicator: YES
+Node.js error indicator: YES
+Source-location indicator: YES
+Response length: 957 characters
+
+Result: CONFIRMED — the application returns verbose internal error details in its HTTP response.
+
+Safety: Response contents were inspected locally using indicators only. Stack trace, paths and source details are not reproduced in this evidence.

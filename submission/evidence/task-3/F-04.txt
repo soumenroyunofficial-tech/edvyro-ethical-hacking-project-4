@@ -1,0 +1,14 @@
+PROJECT 3 — FINDING F-04
+Test card: AUTH-4 — Session cookie flags and expiry
+Endpoint: POST /login
+Test environment: Separate temporary loopback server
+Account: Synthetic test account only
+
+Test: Successful login; inspected Set-Cookie attributes without recording the cookie value.
+Result: HTTP 200.
+Cookie name: session
+Observed attribute: Path=/
+Not observed: HttpOnly, Secure, SameSite, Max-Age, or Expires.
+
+Status: Confirmed observation; remediation deferred to Task 4.
+No cookie values, credentials, or personal data recorded.

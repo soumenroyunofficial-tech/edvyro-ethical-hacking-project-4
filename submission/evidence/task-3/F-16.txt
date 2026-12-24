@@ -1,0 +1,17 @@
+PROJECT 3 — FINDING F-16
+
+Test card: HDR-3 — Debug and diagnostic routes
+Route: GET /debug/config
+Target: 127.0.0.1:4871
+
+Observed:
+HTTP status: 200 OK
+Authentication: None
+Response type: JSON object
+Fields exposed: sessionSecret, debug, adminEmail, uploads, node, cwd.
+
+Result: CONFIRMED — an unauthenticated debug endpoint exposes sensitive configuration field names, including a session-secret field.
+
+Impact qualification: Actual configuration values were not recorded or disclosed. Use of the exposed secret was not tested.
+
+Safety: Only field names and value types were inspected. No secret values were copied into evidence.

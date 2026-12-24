@@ -1,0 +1,22 @@
+PROJECT 3 — FINDING F-12
+
+Test card: INP-4 — Link schemes in rich text
+Route: POST /notices; GET /notices/:id
+Environment: Separate temporary loopback server
+Account: Synthetic faculty account
+Input marker: [harmless-test](javascript:0)
+
+Observed:
+Synthetic faculty login: HTTP 200
+Notice submission: HTTP 201
+Notice page: HTTP 200
+Unsafe href rendered: YES
+Link text rendered: YES
+
+Source location:
+practice-target/vendor/markdown-lite/index.js
+The Markdown link renderer creates anchor tags without validating URL schemes.
+
+Result: CONFIRMED — the application renders a user-supplied javascript: URL scheme as an anchor href.
+
+Safety: The link was not clicked or executed. Synthetic data only. The main practice server and its data were not modified.

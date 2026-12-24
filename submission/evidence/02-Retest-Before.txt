@@ -1,0 +1,28 @@
+PROJECT 4 — SECURITY RETEST BASELINE
+
+Date: 24 December 2026
+Target: EdVyro Vidyanta Notice Board
+Scope: Local practice application only
+Address: 127.0.0.1:4871
+
+RT-example-1 — Session cookie HttpOnly
+Result: FAIL
+Observation: The session cookie was issued without the HttpOnly attribute.
+Cookie value: REDACTED
+
+Related finding: F-04
+
+RT-example-2 — File path traversal
+Result: FAIL
+Observation: A path traversal test received HTTP 200.
+Expected result: HTTP 400 or HTTP 404.
+
+Related finding: F-11
+
+Summary:
+2 tests executed
+0 passed
+2 failed
+
+These are pre-remediation results.
+No application source files were intentionally modified.

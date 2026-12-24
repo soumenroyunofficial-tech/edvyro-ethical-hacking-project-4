@@ -1,0 +1,13 @@
+PROJECT 3 — FINDING F-01
+Test card: AUTH-1 — Account Discovery
+Endpoint: POST /login
+Target: 127.0.0.1:4871
+
+Test A: Nonexistent email with invalid password.
+HTTP 401 — "No account with that email."
+
+Test B: Existing fictional lab account with incorrect password.
+HTTP 401 — "Wrong password."
+
+Result: Different authentication responses disclose account existence.
+Status: Confirmed observation; remediation deferred to Task 4.

@@ -1,0 +1,18 @@
+PROJECT 3 — FINDING F-15
+
+Test card: HDR-2 — CORS configuration
+Route: GET /api/notices/1
+Target: 127.0.0.1:4871
+
+Request Origin: https://cors-test.invalid
+
+Observed:
+HTTP status: 200 OK
+Access-Control-Allow-Origin: https://cors-test.invalid
+Access-Control-Allow-Credentials: true
+
+Result: CONFIRMED — the application reflects the supplied Origin and enables credentialed CORS.
+
+Impact qualification: Access to sensitive authenticated data cross-origin was not demonstrated. Risk depends on the authentication and data exposure of affected routes.
+
+Safety: One read-only request to the authorized loopback target. The test Origin was not contacted.

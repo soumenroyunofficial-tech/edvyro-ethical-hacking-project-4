@@ -1,0 +1,19 @@
+PROJECT 3 — FINDING F-10
+
+Test card: INP-2 — Stored output
+Routes: POST /notices/:id/comments; GET /notices/:id
+Environment: Separate temporary loopback server
+Accounts: Two synthetic student accounts
+Marker: <b>edvyro-stored</b>
+
+Observed:
+Student A login: HTTP 200
+Student B login: HTTP 200
+Comment submission: HTTP 302
+Student B notice view: HTTP 200
+Raw HTML marker rendered: YES
+Escaped marker rendered: NO
+
+Result: CONFIRMED — a stored comment submitted by one account is rendered as HTML when another account views the notice.
+
+Safety: Harmless formatting marker only. No script execution. Synthetic data only. Main practice server was not modified.

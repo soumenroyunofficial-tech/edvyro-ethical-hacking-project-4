@@ -1,0 +1,20 @@
+PROJECT 3 — FINDING F-14
+
+Test card: HDR-1 — Security headers and banners
+Route: GET /
+Target: 127.0.0.1:4871
+
+Observed:
+HTTP status: 200 OK
+Server banner: X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Security-Policy: Not observed
+X-Frame-Options: Not observed
+X-Content-Type-Options: Not observed
+Referrer-Policy: Not observed
+Strict-Transport-Security: Not assessed (HTTP test only).
+
+Result: CONFIRMED — Express framework banner is exposed and the listed browser security headers are absent from this response.
+
+Safety: One read-only request to the authorized loopback target.

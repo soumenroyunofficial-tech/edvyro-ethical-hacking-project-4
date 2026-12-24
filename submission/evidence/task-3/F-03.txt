@@ -1,0 +1,12 @@
+PROJECT 3 — FINDING F-03
+Test card: AUTH-3 — Default or documented passwords
+Component: practice-target/src/data.js
+Test environment: Separate temporary loopback server
+Account type: Fictional student account
+
+Source review: A student account password is documented in the supplied lab materials and present in seed data.
+Test: One login attempt using that documented credential.
+Result: HTTP 200 — authentication successful.
+
+Status: Confirmed observation; remediation deferred to Task 4.
+No credentials, cookies, or personal data recorded.
