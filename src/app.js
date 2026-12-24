@@ -132,7 +132,13 @@ function createApp(options = {}) {
   });
 
   app.get('/files', (req, res) => {
-    const file = path.join(UPLOADS, String(req.query.name || ''));
+    const uploadsRoot = path.resolve(UPLOADS);
+    const file = path.resolve(uploadsRoot, String(req.query.name || ''));
+
+    if (file === uploadsRoot || !file.startsWith(uploadsRoot + path.sep)) {
+      return res.status(400).type('text/plain').send('Invalid file name.');
+    }
+
     fs.readFile(file, 'utf8', (err, text) => {
       if (err) return res.status(404).type('text/plain').send('File not found.');
       res.type('text/plain').send(text);
