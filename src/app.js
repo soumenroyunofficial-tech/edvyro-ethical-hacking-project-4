@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const express = require('express');
 const seed = require('./data');
 const views = require('./views');
@@ -8,7 +9,6 @@ const md = require('../vendor/markdown-lite');
 
 const UPLOADS = path.join(__dirname, '..', 'uploads');
 const config = {
-  sessionSecret: process.env.SESSION_SECRET || 'change-me',
   debug: process.env.DEBUG !== 'false',
   adminEmail: 'admin@vidyanta.example',
   uploads: UPLOADS,
@@ -33,11 +33,43 @@ function createApp(options = {}) {
     next();
   });
 
-  function currentUser(req) {
-    const cookie = (req.headers.cookie || '').split(';').map((c) => c.trim()).find((c) => c.startsWith('session='));
+  const sessions = new Map();
+  const SESSION_TTL_MS = 30 * 60 * 1000;
+
+  function sessionCookieOptions(req) {
+    return {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: req.secure,
+      path: '/',
+    };
+  }
+
+  function sessionIdFromRequest(req) {
+    const cookie = (req.headers.cookie || '')
+      .split(';')
+      .map((part) => part.trim())
+      .find((part) => part.startsWith('session='));
+
     if (!cookie) return null;
-    const email = Buffer.from(decodeURIComponent(cookie.slice('session='.length)), 'base64').toString('utf8');
-    return db.users.find((u) => u.email === email) || null;
+
+    const value = cookie.slice('session='.length);
+    return /^[a-f0-9]{64}$/.test(value) ? value : null;
+  }
+
+  function currentUser(req) {
+    const sessionId = sessionIdFromRequest(req);
+    if (!sessionId) return null;
+
+    const session = sessions.get(sessionId);
+    if (!session) return null;
+
+    if (Date.now() >= session.expiresAt) {
+      sessions.delete(sessionId);
+      return null;
+    }
+
+    return db.users.find((user) => user.id === session.userId) || null;
   }
 
   function requireLogin(req, res, next) {
@@ -86,26 +118,35 @@ function createApp(options = {}) {
   app.get('/login', (req, res) => res.send(views.login('', currentUser(req))));
 
   app.post('/login', (req, res) => {
-    log('login attempt', req.body);
     const { email, password } = req.body;
     const wantsJson = req.is('application/json');
     const fail = (message) => (wantsJson
       ? res.status(401).json({ error: message })
       : res.status(401).send(views.login(message, null)));
+
     const user = db.users.find((u) => u.email === email);
     if (!user) return fail('No account with that email.');
     if (user.password !== password) return fail('Wrong password.');
-    res.cookie('session', Buffer.from(user.email).toString('base64'), {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: req.secure,
-      path: '/',
+
+    const sessionId = crypto.randomBytes(32).toString('hex');
+    sessions.set(sessionId, {
+      userId: user.id,
+      expiresAt: Date.now() + SESSION_TTL_MS,
     });
+
+    res.cookie('session', sessionId, {
+      ...sessionCookieOptions(req),
+      maxAge: SESSION_TTL_MS,
+    });
+
     return wantsJson ? res.json({ id: user.id, name: user.name, role: user.role }) : res.redirect('/');
   });
 
   app.get('/logout', (req, res) => {
-    res.clearCookie('session', { httpOnly: true, sameSite: 'lax', secure: req.secure, path: '/' });
+    const sessionId = sessionIdFromRequest(req);
+    if (sessionId) sessions.delete(sessionId);
+
+    res.clearCookie('session', sessionCookieOptions(req));
     res.redirect('/');
   });
 

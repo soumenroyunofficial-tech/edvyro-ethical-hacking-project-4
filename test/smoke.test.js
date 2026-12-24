@@ -120,3 +120,53 @@ test('links to pages on this site still redirect', async (t) => {
   assert.ok([301, 302, 303, 307, 308].includes(res.status), `expected a redirect, got ${res.status}`);
   assert.equal(res.headers.get('location'), '/notices/1');
 });
+
+test('F-05: a forged Base64 identity cookie is rejected', async (t) => {
+  const { req } = await start(t);
+  const forged = Buffer.from('student.test@example.com').toString('base64');
+  const res = await req('/api/me', { headers: { cookie: `session=${forged}` } });
+  assert.equal(res.status, 401);
+});
+
+test('F-05: a genuine random session authenticates its owner', async (t) => {
+  const { req, loginAs } = await start(t);
+  const cookie = await loginAs('student.test@example.com', 'Student-test-only-1');
+  const sessionValue = cookie.split('=')[1];
+
+  assert.match(sessionValue, /^[a-f0-9]{64}$/);
+
+  const res = await req('/api/me', { headers: { cookie } });
+  assert.equal(res.status, 200);
+  assert.equal(JSON.parse(res.text).name, 'Test Student');
+});
+
+test('F-05: logout invalidates the server-side session', async (t) => {
+  const { req, loginAs } = await start(t);
+  const cookie = await loginAs('student.test@example.com', 'Student-test-only-1');
+
+  const before = await req('/api/me', { headers: { cookie } });
+  assert.equal(before.status, 200);
+
+  const logout = await req('/logout', { headers: { cookie } });
+  assert.equal(logout.status, 302);
+
+  const after = await req('/api/me', { headers: { cookie } });
+  assert.equal(after.status, 401);
+});
+
+test('F-05: an expired session is rejected', async (t) => {
+  const { req, loginAs } = await start(t);
+  const cookie = await loginAs('student.test@example.com', 'Student-test-only-1');
+
+  const before = await req('/api/me', { headers: { cookie } });
+  assert.equal(before.status, 200);
+
+  const realNow = Date.now;
+  try {
+    Date.now = () => realNow() + (31 * 60 * 1000);
+    const afterExpiry = await req('/api/me', { headers: { cookie } });
+    assert.equal(afterExpiry.status, 401);
+  } finally {
+    Date.now = realNow;
+  }
+});
