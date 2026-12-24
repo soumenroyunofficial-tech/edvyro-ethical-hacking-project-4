@@ -1,40 +1,206 @@
-# Vidyanta Notice Board (practice target)
+# 🛡️ Ethical Hacking Internship — Penetration Testing
 
-Your practice target for the Ethical Hacking track: a small notice board for the fictional Vidyanta College, with security weaknesses planted on purpose. You set it up as your lab (Task 1), map it (Task 2), test it (Task 3) and report, fix and retest it (Task 4). The routes are not listed here: finding them is part of the work.
+### EdVyro | Task 4 — Vidyanta Notice Board
 
-## Safety rules
+<p align="center">
+  <strong>Learn • Practise • Analyse • Secure</strong>
+</p>
 
-- Run it only on your own computer or your own virtual machine. It listens on `127.0.0.1:4871` and must stay that way:
-  never deploy it, never expose the port, never point a tool at any other address.
-- Every person and notice in it is fictional. The test accounts below are for this lab only.
-- Stop the server (Ctrl+C) when you are not using it.
+A practical cybersecurity project focused on identifying web application vulnerabilities, evaluating security risks, implementing selected remediations, and performing security retesting in an isolated local laboratory.
 
-## Run it
+---
 
-You need Node.js 20 or newer (22 recommended).
+## 📌 Project Overview
 
-```bash
-npm install
-npm start        # http://localhost:4871
-npm test         # smoke tests: features that must keep working
-npm run retest   # two example retests (they fail until those weaknesses are fixed)
+This repository contains my work for **Task 4 — Penetration Testing**, as part of the EdVyro Ethical Hacking Internship.
+
+The project uses the fictional **Vidyanta Notice Board**, a deliberately vulnerable Node.js and Express web application designed for cybersecurity education and practical security assessment.
+
+The assessment follows a structured penetration testing workflow:
+
+1. Understand the target application and authorized testing scope.
+2. Review the application's attack surface.
+3. Identify and document security vulnerabilities.
+4. Evaluate findings and their potential impact.
+5. Implement selected security remediations.
+6. Perform regression testing and vulnerability retesting.
+7. Prepare technical documentation and supporting evidence.
+
+The purpose of this project is to demonstrate practical learning, responsible security testing, and a documented approach to improving application security.
+
+## 🎯 Project Objectives
+
+- Conduct a structured web application security assessment.
+- Identify authentication and authorization weaknesses.
+- Examine session management and access control.
+- Investigate input validation and file handling issues.
+- Document vulnerabilities with supporting evidence.
+- Apply selected security fixes.
+- Verify remediation through retesting.
+- Maintain professional penetration testing documentation.
+
+## 🧪 Testing Environment
+
+| Component | Details |
+|---|---|
+| Operating System | Kali Linux |
+| Target Application | Vidyanta Notice Board |
+| Application Framework | Node.js / Express |
+| Target Host | `127.0.0.1` |
+| Target Port | `4871` |
+| Testing Environment | Isolated Local Lab |
+| Version Control | Git / GitHub |
+
+## 🧰 Tools & Technologies
+
+| Tool | Purpose |
+|---|---|
+| Kali Linux | Security testing environment |
+| Nmap | Local service identification |
+| Burp Suite Community | Web application security testing |
+| Firefox | Browser-based assessment |
+| curl | HTTP request inspection |
+| Node.js | Application runtime |
+| npm | Dependency and test management |
+| Python | Evidence processing and documentation |
+| Git | Version control |
+| GitHub | Project documentation and submission |
+
+## 🔍 Vulnerability Assessment Summary
+
+The assessment documented **16 security findings**.
+
+| Severity | Number of Findings |
+|---|---:|
+| 🔴 High | 3 |
+| 🟠 Medium | 13 |
+| Critical | 0 |
+| Low | 0 |
+| **Total** | **16** |
+
+The assessment covered multiple web application security areas, including:
+
+- Authentication and session management
+- Broken access control
+- Mass assignment and privilege escalation
+- Input validation and output encoding
+- Path traversal
+- Open redirects
+- Security misconfiguration
+- Cross-origin resource sharing (CORS)
+- Sensitive information exposure
+
+Detailed finding descriptions, risk assessments, and supporting evidence are available in the final report and workbook.
+
+## 🔧 Remediation & Retesting
+
+Selected vulnerabilities were addressed during Task 4.
+
+| Finding | Description | Status |
+|---|---|---|
+| F-04 | Session Cookie Security | Partially Remediated |
+| F-05 | Client-Controlled Session Identity | Remediated |
+| F-11 | Path Traversal | Remediated |
+| F-07 | Mass Assignment / Privilege Escalation | Unresolved |
+| F-16 | Debug Configuration Exposure | Unresolved |
+
+### Verification Results
+
+- F-05: Supplied regression tests passed.
+- F-11: Supplied path traversal retest passed.
+- F-04: Cookie security improved; HTTPS Secure behavior was not independently verified.
+- Final smoke and regression tests: **14/14 passed**.
+- F-07 and F-16 remain unresolved.
+- Other original findings were not retested during Task 4.
+
+These results apply to the documented test cases and local practice environment. They do not represent a complete security certification.
+
+## 📂 Repository Structure
+
+```text
+edvyro-ethical-hacking-project-4/
+│
+├── src/
+│   ├── app.js
+│   ├── data.js
+│   └── views.js
+│
+├── public/
+├── uploads/
+├── vendor/
+│
+├── test/
+│   ├── smoke.test.js
+│   └── retest.example.test.js
+│
+├── submission/
+│   ├── pentest-report-final.pdf
+│   ├── pentest-report-final.docx
+│   ├── report-workbook.xlsx
+│   ├── README.md
+│   └── evidence/
+│       ├── Task 4 evidence
+│       └── task-3/
+│           └── F-01.txt to F-16.txt
+│
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
-## Lab test accounts
+## 📑 Project Deliverables
 
-| Email | Password | Role |
-|---|---|---|
-| `meera.iyer@vidyanta.example` | `Faculty-lab-2026` | faculty |
-| `rohan.das@vidyanta.example` | `Student-lab-2026` | student |
-| `fatima.shaikh@vidyanta.example` | `Student-lab-2027` | student |
+The `submission/` directory contains:
 
-The site also has an admin account.
+| Deliverable | Format |
+|---|---|
+| Final Penetration Testing Report | PDF |
+| Editable Penetration Testing Report | DOCX |
+| Findings & Remediation Workbook | XLSX |
+| Task 4 Testing Evidence | TXT |
+| Task 3 Supporting Evidence | TXT |
 
-## Files
+## 📈 Learning Outcomes
 
-- `src/app.js`: the routes; `src/views.js`: the HTML pages; `src/data.js`: the seed data.
-- `vendor/markdown-lite/`: a small Markdown library copied into the project (read its `CHANGELOG.md`).
-- `uploads/`: the files that `/files` serves.
-- `test/smoke.test.js`: what must keep working; `test/retest.example.test.js`: the retest pattern.
+Through this project, I developed practical experience in:
 
-Practice target made by EdVyro. Fictional data only.
+- Web application penetration testing
+- Vulnerability identification and analysis
+- Authentication and session security
+- Access control assessment
+- Secure coding and remediation
+- Regression testing and retesting
+- Technical evidence collection
+- Professional security reporting
+- Responsible and authorized cybersecurity practice
+
+## 🔐 Scope & Ethical Disclaimer
+
+This project was conducted exclusively against an authorized, fictional practice application running in an isolated local environment.
+
+**Authorized target:** `127.0.0.1:4871`
+
+- No external systems were targeted.
+- No public networks were scanned.
+- No production applications were tested.
+- No real user accounts or personal records were involved.
+
+The practice application is intentionally vulnerable and must not be deployed publicly or exposed to external networks.
+
+All testing activities must be performed only on systems for which explicit authorization has been obtained.
+
+---
+
+## 👨‍💻 Project Information
+
+**Program:** EdVyro Ethical Hacking Internship  
+**Task:** Task 4 — Penetration Testing  
+**Project:** Vidyanta Notice Board  
+**Domain:** Cybersecurity / Web Application Security
+
+---
+
+<p align="center">
+  <strong>LEARN BY DOING.</strong><br>
+  Ethical Hacking • Practical Security • Continuous Learning
+</p>
