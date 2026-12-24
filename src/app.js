@@ -95,12 +95,17 @@ function createApp(options = {}) {
     const user = db.users.find((u) => u.email === email);
     if (!user) return fail('No account with that email.');
     if (user.password !== password) return fail('Wrong password.');
-    res.cookie('session', Buffer.from(user.email).toString('base64'));
+    res.cookie('session', Buffer.from(user.email).toString('base64'), {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: req.secure,
+      path: '/',
+    });
     return wantsJson ? res.json({ id: user.id, name: user.name, role: user.role }) : res.redirect('/');
   });
 
   app.get('/logout', (req, res) => {
-    res.clearCookie('session');
+    res.clearCookie('session', { httpOnly: true, sameSite: 'lax', secure: req.secure, path: '/' });
     res.redirect('/');
   });
 
